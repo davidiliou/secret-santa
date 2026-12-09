@@ -1,0 +1,20 @@
+{
+  "name": "secret-santa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Secret Santa familial : import Excel, tirage contraint, codes personnels.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.js",
+    "generate-template": "node scripts/generate-template.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "express": "^4.21.2",
+    "multer": "^2.5.0"
+  }
+}

@@ -1,0 +1,29 @@
+services:
+  secret-santa:
+    build: .
+    ports:
+      - "8089:3000"
+    env_file:
+      - .env
+    environment:
+      DATA_DIR: /data
+      PORT: "3000"
+      TZ: Europe/Paris
+      PUBLIC_URL: ${PUBLIC_URL:-https://secret-santa.iliou.ovh}
+    volumes:
+      - santa-data:/data
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - --disable-warning=ExperimentalWarning
+        - -e
+        - fetch('http://127.0.0.1:3000/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+volumes:
+  santa-data:
